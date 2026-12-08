@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>지상 조업 부적합 CTC POINT</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CTC POINT">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#3d76ab">
+<style>
+:root{--navy:#b80f2c;--bg:#f5f3ef;--card:#fff;--ink:#1d1d21;--mute:#6b6760;--line:#e3ded4;--green:#2a2b30;--chip:#f6ecd9;--chipink:#7a5a1c;--gold:#d4ab63}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#202024;--ink:#f1eee8;--mute:#aaa59b;--line:#38383e;--green:#0e0e10;--chip:#3a3224;--chipink:#e4c488}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:radial-gradient(ellipse 130px 42px at 14% 88%,rgba(255,255,255,.75),transparent 70%),radial-gradient(ellipse 170px 52px at 84% 72%,rgba(255,255,255,.6),transparent 70%),radial-gradient(ellipse 220px 64px at 48% 108%,rgba(255,255,255,.9),transparent 70%),linear-gradient(180deg,#3d76ab,#7db0d9 62%,#bcd8ee);border-bottom:3px solid var(--gold);padding:calc(10px + env(safe-area-inset-top)) 12px 12px;position:sticky;top:0;z-index:5;overflow:hidden}
+.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header>*:not(.sky){position:relative}
+.brand{color:#fff;font-size:14px;letter-spacing:.5px;margin:0 2px 8px;text-shadow:0 1px 3px rgba(0,40,90,.45)}.brand b{font-size:17px;letter-spacing:1.5px;color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,255,255,.28);border-radius:16px;padding:5px;margin-bottom:10px}
+.seg button{border:0;background:transparent;color:#fff;text-shadow:0 1px 3px rgba(0,40,90,.45);border-radius:12px;padding:7px 2px;font-size:18px;font-weight:800;font-family:ui-monospace,Menlo,monospace;line-height:1.2}
+.seg button small{display:block;font:500 12px -apple-system,"Apple SD Gothic Neo",sans-serif;opacity:.85}
+.seg button[aria-pressed=true]{background:var(--green);color:#f3d9a4;text-shadow:none}
+#q{width:100%;padding:12px 14px;border-radius:12px;border:0;font-size:16px;background:rgba(255,255,255,.95);color:#1d1d21}
+main{padding:14px;max-width:640px;margin:0 auto 40px}
+.hint{font-size:13.5px;line-height:1.5;color:var(--mute);margin:0 0 16px}
+h2.t{font-size:20px;margin:0 0 12px;border-left:4px solid var(--gold);padding-left:10px}
+</style>
+<header>
+<svg class="sky" viewBox="0 0 400 170" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="ct" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient></defs><path d="M-20 160 C110 140 230 92 336 34" fill="none" stroke="url(#ct)" stroke-width="4" stroke-linecap="round"/><path d="M-20 170 C110 152 235 104 340 42" fill="none" stroke="url(#ct)" stroke-width="2" stroke-linecap="round" opacity=".7"/><g transform="translate(344 26) rotate(62) scale(1.7) translate(-12 -12)" fill="#fff" opacity=".97"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></g></svg>
+<div class="brand">지상 조업 부적합 · <b>CTC POINT</b></div>
+<div class="seg" id="seg" role="group" aria-label="공항 선택"></div>
+<input id="q" type="search" placeholder="품목 검색 (예: 담요, 헤드폰)" autocomplete="off">
+</header>
+<main>
+<p class="hint">번호를 누르면 바로 전화가 연결됩니다. 연결되지 않으면 옆의 복사 버튼으로 번호를 복사해 전화 앱에 붙여넣으세요.</p>
+<h2 class="t" id="title">상황별 빠른 연락</h2>
+<style>
+.list{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(30,30,40,.07)}
+.item{padding:16px 16px 14px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item h3{margin:0 0 10px;font-size:17px;line-height:1.35}
+.tag{display:inline-block;background:var(--chip);color:var(--chipink);font-weight:800;font-size:14px;border-radius:999px;padding:5px 12px}
+.tagrow{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--mute);font-size:15px}
+.line{display:flex;gap:10px;margin-bottom:10px}
+.call{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--green);color:#fff;text-decoration:none;border-radius:14px;padding:0 12px;min-height:56px;-webkit-tap-highlight-color:transparent}
+.call:active{filter:brightness(.85)}
+.call svg{width:20px;height:20px;flex:none;color:var(--gold)}
+.call .co{font-weight:800;font-size:14px;letter-spacing:.5px;color:#f3d9a4;white-space:nowrap}
+.call .n{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:17px;margin-left:auto;white-space:nowrap}
+.call.solo .n{margin-left:0}
+.cp{flex:none;width:64px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font-size:17px;font-weight:600}
+.cp.ok{background:var(--chip);color:var(--chipink)}
+.other{display:flex;flex-wrap:nowrap;align-items:center;gap:0 12px;margin:2px 0 10px;color:var(--mute);font-size:14px;white-space:nowrap}
+.other a{color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:15px;font-weight:600;text-decoration:underline;padding:10px 0;white-space:nowrap}
+.cov{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.cov span{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--mute)}
+.note{margin-top:16px;background:var(--chip);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+.own{font-size:13px;font-weight:700;color:var(--chipink);margin-bottom:2px}
+.d{color:var(--mute);font-size:14px;margin:-4px 0 10px}
+</style>
+<div class="list" id="list"></div>
+<div class="note" id="note"><b>참고</b> · 기존 벌크 탑재량 외 비행특이사항으로 인한 추가분 요청은 케이터링에 요청합니다.</div>
+</main>
+<script>
+(function(){
+  var AP={
+    ICN:{n:"인천",AAP:[["032-744-2054"]],KAS:[["032-205-0313"]]},
+    GMP:{n:"김포",AAP:[["02-2669-8615"]],KAS:[["010-8977-0903","공용폰"]]},
+    CJU:{n:"제주",AAP:[["070-4035-5330"],["070-4035-5331"]],KAS:[["064-780-3985"],["064-780-3986"]]}
+  };
+  var CAT=[["032-723-7945"],["032-723-7946"],["032-723-7947"]];
+  var CLC=[["02-6101-5474"]];
+  var HOT=[["침구류","BC/EY 담요, BC 매트, 헤드레스트커버, BC/EY 쿠션"],["물비누 2종","디스펜서 리필, 록시땅 물비누 (A380 LM14용)"],["LAV 내 아이템 리필","변기커버, 두루마리, 핸드타월, 각티슈, 가글컵"],["린트 롤러","코트룸 비치"],["좌석 포켓 아이템","SIC, 면세지, 리플렛"],["Trash compactor box","쓰레기 압축기 박스"]];
+  var CATI=[["헤드폰 / 이어폰","BC 헤드폰, EY 이어폰"],["슬리퍼 / 덴탈세트","(장거리) In/B용 현지 탑재 · (중거리) 한국 왕복 탑재"],["어린이용품","어린이 헤드폰 및 기타 어린이 용품"],["기타 서비스 용품","C/Box 및 Cart 내 탑재 용품"],["베시넷","베시넷"],["벌크 음료 및 라면류","벌크 음료, 라면"],["린넨","린넨류"],["방역 스프레이","방역 스프레이"],["면세품","면세품"],["Amenity Kit","어메니티 키트"]];
+  var PH='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>';
+  var cur="ICN";
+  try{var s=localStorage.getItem("ctc-ap");if(s&&AP[s])cur=s;}catch(e){}
+
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+  function href(n){return "tel:"+n.replace(/[^0-9+]/g,"");}
+  // 한 회선 묶음: 첫 번호는 큰 통화+복사 버튼, 나머지는 "다른 회선" 링크
+  function grp(co,nums){
+    var f=nums[0],o='<div class="line"><a class="call'+(co?"":" solo")+'" href="'+href(f[0])+'">'+PH+(co?'<span class="co">'+esc(co)+(f[1]?" ("+esc(f[1])+")":"")+'</span>':"")+'<span class="n">'+esc(f[0])+'</span></a><button class="cp" data-copy="'+esc(f[0])+'">복사</button></div>';
+    if(nums.length>1){o+='<div class="other"><span>다른 회선</span>'+nums.slice(1).map(function(x){return '<a href="'+href(x[0])+'">'+esc(x[0])+"</a>";}).join("")+"</div>";}
+    return o;
+  }
+  function apGrps(){var a=AP[cur];return grp("KAS",a.KAS)+grp("AAP",a.AAP);}
+  function item(t,tag,sub,body,cov){return '<div class="item"><h3>'+esc(t)+'</h3><div class="tagrow"><span class="tag">'+esc(tag)+"</span>"+(sub?"<span>"+esc(sub)+"</span>":"")+"</div>"+body+(cov?'<div class="cov">'+cov.map(function(c){return "<span>"+esc(c)+"</span>";}).join("")+"</div>":"")+"</div>";}
+
+  function render(){
+    document.getElementById("seg").innerHTML=Object.keys(AP).map(function(k){return '<button aria-pressed="'+(k===cur)+'" data-ap="'+k+'">'+k+"<small>"+AP[k].n+"</small></button>";}).join("");
+    var q=document.getElementById("q").value.trim().toLowerCase(),L=document.getElementById("list"),T=document.getElementById("title"),N=document.getElementById("note");
+    var loc=cur+" "+AP[cur].n;
+    if(!q){
+      T.textContent="상황별 빠른 연락";N.style.display="";
+      L.innerHTML=
+        item("조업 부적합 발생","조업사 AAP / KAS",loc,apGrps())+
+        item("헤드폰, 슬리퍼, 어메니티 등 서비스 용품 문제","케이터링 상황실","",grp("",CAT),CATI.map(function(i){return i[0];}))+
+        item("담요, 물비누, 화장실 용품, 좌석 포켓 품목 문제","조업사 Hot Line",loc,apGrps(),HOT.map(function(i){return i[0];}))+
+        item("음용수 탑재량 변경","CLC 탑재관리팀","",grp("",CLC));
+      return;
+    }
+    T.textContent="검색 결과";N.style.display="none";
+    var out="";
+    HOT.forEach(function(i){if((i[0]+i[1]).toLowerCase().indexOf(q)>-1)out+=item(i[0],"조업사 Hot Line",loc,'<div class="d">'+esc(i[1])+"</div>"+apGrps());});
+    CATI.forEach(function(i){if((i[0]+i[1]).toLowerCase().indexOf(q)>-1)out+=item(i[0],"케이터링 상황실","",'<div class="d">'+esc(i[1])+"</div>"+grp("",CAT));});
+    if("음용수 물 탑재량 clc".indexOf(q)>-1)out+=item("음용수 탑재량 변경","CLC 탑재관리팀","",grp("",CLC));
+    L.innerHTML=out||'<div class="empty">검색 결과가 없습니다</div>';
+  }
+
+  function copyText(t,btn){
+    function done(){btn.textContent="복사됨";btn.classList.add("ok");setTimeout(function(){btn.textContent="복사";btn.classList.remove("ok");},1500);}
+    function fb(){try{var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a);done();}catch(e){btn.textContent="길게 눌러 복사";}}
+    try{navigator.clipboard.writeText(t).then(done,fb);}catch(e){fb();}
+  }
+  document.addEventListener("click",function(e){
+    var c=e.target.closest("[data-copy]");if(c){copyText(c.getAttribute("data-copy"),c);return;}
+    var b=e.target.closest("[data-ap]");if(b){cur=b.getAttribute("data-ap");try{localStorage.setItem("ctc-ap",cur);}catch(x){}render();}
+  });
+  document.getElementById("q").addEventListener("input",render);
+  render();
+})();
+</script>
+</body>
+</html>
